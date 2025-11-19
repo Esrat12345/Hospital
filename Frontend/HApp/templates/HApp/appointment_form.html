@@ -1,0 +1,157 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment | CityCare Hospital</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: #eef3ff;
+        }
+
+        /* Title */
+        .page-title {
+            text-align: center;
+            margin-top: 70px;
+            font-size: 38px;
+            font-weight: 700;
+            color: #003366;
+        }
+
+        /* Outer Form Box with Standard Size */
+        .appointment-box {
+            width: 50%;
+            min-width: 420px;
+            max-width: 600px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 35px 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        label {
+            font-size: 15px;
+            font-weight: 600;
+            color: #003366;
+            margin-bottom: 6px;
+        }
+
+        input, select {
+            padding: 13px;
+            width: 100%;
+            font-size: 15px;
+            border-radius: 8px;
+            border: 1.5px solid #cad6e4;
+            outline: none;
+            background: #f8fbff;
+            transition: all 0.25s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #1a73e8;
+            background: #ffffff;
+            box-shadow: 0 0 8px rgba(26, 115, 232, 0.25);
+        }
+
+        /* Button */
+        .btn-confirm {
+            background: #1a73e8;
+            color: white;
+            padding: 14px 0;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: 700;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-confirm:hover {
+            background: #155dc2;
+            transform: translateY(-2px);
+        }
+
+        /* Responsive for mobile */
+        @media (max-width: 600px) {
+
+            .appointment-box {
+                width: 90%;
+                padding: 25px;
+            }
+
+            .page-title {
+                font-size: 30px;
+                margin-top: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 class="page-title">Book Appointment</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="appointment-box">
+
+            <div>
+                <label>Full Name</label>
+                <input type="text" name="name" placeholder="Enter your full name" required>
+            </div>
+
+            <div>
+                <label>Phone Number</label>
+                <input type="text" name="phone" placeholder="Enter phone number" required>
+            </div>
+
+            <div>
+                <label>Select Date</label>
+                <input type="date" name="date" required>
+            </div>
+
+            <div>
+                <label>Select Doctor</label>
+                <select name="doctor" required>
+                    <option selected disabled>Select Doctor</option>
+                    {% for doctor in doctors %}
+                        <option value="{{ doctor.name }}">{{ doctor.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label>Select Time</label>
+                <select name="time" required>
+                    <option selected disabled>Select Time</option>
+                    <option>10:00 AM</option>
+                    <option>11:00 AM</option>
+                    <option>12:00 PM</option>
+                    <option>02:00 PM</option>
+                    <option>03:00 PM</option>
+                    <option>04:00 PM</option>
+                </select>
+            </div>
+
+            <button class="btn-confirm" type="submit">
+                Confirm Appointment 
+            </button>
+
+        </div>
+    </form>
+
+</body>
+</html>

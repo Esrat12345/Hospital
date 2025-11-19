@@ -1,0 +1,54 @@
+{% extends "HApp/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<h1 style="text-align:center; margin-top:40px; color:#003366; font-size:40px; font-weight:700;">
+    Our Doctors
+</h1>
+
+<div style="
+    width:90%;
+    margin:40px auto;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:30px;
+">
+    {% for doctor in doctors %}
+    <div style="
+        width:300px;
+        background:white;
+        padding:25px;
+        border-radius:15px;
+        box-shadow:0 0 20px rgba(0,0,0,0.1);
+        text-align:center;
+        transition:0.3s;
+    ">
+        <h2 style="font-size:24px; color:#003366; margin-bottom:10px; font-weight:700;">
+            {{ doctor.name }}
+        </h2>
+
+        <h3 style="font-size:18px; color:#006699; margin-bottom:15px;">
+            {{ doctor.specialty }}
+        </h3>
+
+        <a href="{% url 'doctor_details' doctor.id %}" style="
+            display:inline-block;
+            margin-top:10px;
+            padding:10px 20px;
+            background:#FFC107;
+            color:#003366;
+            border-radius:10px;
+            font-weight:600;
+            text-decoration:none;
+        ">
+            View Details →
+        </a>
+    </div>
+    {% empty %}
+    <p>No doctors available.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

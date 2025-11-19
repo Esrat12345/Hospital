@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Secure Payment</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f7ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 60px auto;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border-top: 6px solid #0059a8;
+        }
+
+        h2 {
+            text-align: center;
+            color: #003f7f;
+            font-size: 30px;
+            margin-bottom: 25px;
+        }
+
+        .info-box {
+            background: #f2f8ff;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 5px solid #0077d8;
+        }
+
+        .info-box p {
+            margin: 6px 0;
+            font-size: 18px;
+            color: #004a80;
+        }
+
+        /* Payment Options */
+        .payment-methods {
+            margin-top: 20px;
+        }
+
+        .method-title {
+            font-size: 20px;
+            color: #003f7f;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .method-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f8fbff;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid #d2e3f5;
+            cursor: pointer;
+            transition: 0.25s;
+            margin-bottom: 12px;
+        }
+.method-option:hover {
+    border-color: #0066ff;
+    box-shadow: 0 0 8px rgba(0, 102, 255, 0.25);
+}
+
+        
+
+        .method-option input {
+            transform: scale(1.2);
+        }
+
+        .method-option label {
+            font-size: 17px;
+            color: #003f7f;
+            cursor: pointer;
+        }
+
+       /* Pay Button (Blue Version) */
+.pay-btn {
+    display: block;
+    width: 100%;
+    background: #0066ff;        /* BLUE */
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 25px;
+}
+
+.pay-btn:hover {
+    background: #0052cc;       /* DARKER BLUE */
+    transform: scale(1.03);
+}
+ transform: scale(1.03);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Secure Payment</h2>
+
+        <!-- Appointment Details Box -->
+        <div class="info-box">
+            <p><strong>Patient:</strong> {{ name }}</p>
+            <p><strong>Doctor:</strong> {{ doctor }}</p>
+            <p><strong>Date:</strong> {{ date }}</p>
+            <p><strong>Time:</strong> {{ time }}</p>
+        </div>
+
+        <!-- Payment Methods -->
+        <div class="payment-methods">
+            <p class="method-title">Choose Payment Method</p>
+
+            <div class="method-option">
+                <input type="radio" name="payment" id="upi" checked>
+                <label for="upi">UPI (Google Pay / PhonePe / Paytm)</label>
+            </div>
+
+            <div class="method-option">
+                <input type="radio" name="payment" id="credit">
+                <label for="credit">Credit Card</label>
+            </div>
+
+            <div class="method-option">
+                <input type="radio" name="payment" id="debit">
+                <label for="debit">Debit Card</label>
+            </div>
+
+            <div class="method-option">
+                <input type="radio" name="payment" id="netbanking">
+                <label for="netbanking">Net Banking</label>
+            </div>
+        </div>
+
+        <button class="pay-btn">Proceed to Pay ₹500</button>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,224 @@
+/* ============================================================
+   RESET + BASICS
+============================================================ */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: "Georgia", serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    color: #083551;
+    background: #fff;
+    margin-top: 90px; /* pushes content below fixed navbar */
+}
+
+/* Container */
+.container {
+    width: min(1180px, 95%);
+    margin: 0 auto;
+}
+
+/* ============================================================
+   NAVBAR
+============================================================ */
+.navbar {
+    width: 100%;
+    background: #003b73;
+    color: white;
+    padding: 12px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 35px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: #ffd700;
+}
+
+.signup-btn {
+    padding: 6px 14px;
+    background: #ffd700;
+    color: black !important;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+/* ============================================================
+   HERO SECTION
+============================================================ */
+.hero {
+    width: 100%;
+    padding: 100px 20px;
+    text-align: center;
+    background: linear-gradient(to right, #00447a, #0078c2);
+    color: white;
+}
+
+.hero h1 {
+    font-size: 46px;
+    font-weight: 700;
+    margin: 0 0 15px 0;
+}
+
+.hero p {
+    font-size: 20px;
+    opacity: 0.9;
+    margin: 0 0 25px 0;
+}
+
+.cta {
+    display: inline-block;
+    background: #ffd700;
+    color: black;
+    padding: 16px 36px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.cta:hover {
+    background: #ffcc00;
+}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+.site-footer {
+    background: #f8f9fb;
+    padding: 25px 0;
+    text-align: center;
+    color: #234a63;
+    margin-top: 70px;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 900px) {
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        right: 20px;
+        top: 65px;
+        background: #003b73;
+        padding: 12px 18px;
+        border-radius: 8px;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-toggle {
+        display: block;
+    }
+
+    .hero {
+        padding: 70px 20px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+}
+.departments-section {
+    padding: 50px 0;
+}
+
+.departments-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: center;
+}
+
+.dept-card {
+    width: 320px;
+    background: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    text-align: center;
+    transition: 0.3s;
+}
+
+.dept-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+}
+
+.dept-card h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #003b73;
+    margin-bottom: 15px;
+}
+
+.dept-card p {
+    font-size: 17px;
+    color: #555;
+}
+.doctor-details-card {
+    width: 90%;
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 40px;
+    background: white;
+    border-radius: 25px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+    display: flex;
+    gap: 40px;
+}
+
+.doctor-image-box img {
+    width: 320px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.doctor-info {
+    flex: 1;
+}

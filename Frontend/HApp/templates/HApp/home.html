@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CityCare Hospital</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f5f9ff;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 40px;
+            background: #003c73;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar .logo {
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .navbar ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            margin: 0;
+        }
+
+        .navbar ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+        }
+
+        .navbar ul li a:hover {
+            color: #ffce00;
+        }
+
+        .signup-btn {
+            background: #ffce00;
+            color: black;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .signup-btn:hover {
+            background: #ffbf00;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, #0057a3, #007bcd);
+            padding: 110px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 22px;
+            opacity: 0.9;
+            margin-bottom: 35px;
+        }
+
+        .hero-btn {
+            background: #ffce00;
+            padding: 15px 32px;
+            border-radius: 35px;
+            color: black;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 600;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            background: #ffbf00;
+            transform: scale(1.05);
+        }
+
+        /* FEATURES SECTION */
+        .section-title {
+            text-align: center;
+            font-size: 34px;
+            font-weight: bold;
+            margin-top: 70px;
+            margin-bottom: 40px;
+            color: #003c73;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            padding: 10px 40px;
+        }
+
+        .card {
+            width: 300px;
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+        }
+
+        .card img {
+            width: 75px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #003c73;
+        }
+
+        .card p {
+            font-size: 15px;
+            color: #555;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #003c73;
+            padding: 40px;
+            margin-top: 70px;
+            text-align: center;
+            color: white;
+            font-size: 15px;
+        }
+    </style>
+
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="logo">CityCare Hospital</div>
+
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/departments">Departments</a></li>
+            <li><a href="/doctors">Doctors</a></li>
+            <li><a href="/appointment">Appointment</a></li>
+            <li><a href="/login">Login</a></li>
+        </ul>
+
+        <a href="/signup" class="signup-btn">Signup</a>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+        <h1>Welcome to CityCare Hospital</h1>
+        <p>Advanced Treatment • Expert Doctors • 24/7 Emergency Support</p>
+        <a href="/appointment" class="hero-btn">Book Appointment →</a>
+    </div>
+
+    <!-- FEATURES SECTION -->
+    <h2 class="section-title">Why Choose CityCare?</h2>
+
+    <div class="features">
+        <div class="card">
+            <img src="https://cdn-icons-png.flaticon.com/512/2966/2966327.png">
+            <h3>Expert Doctors</h3>
+            <p>Highly qualified specialists dedicated to your health and well-being.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://cdn-icons-png.flaticon.com/512/2920/2920253.png">
+            <h3>Modern Technology</h3>
+            <p>Latest medical equipment ensuring accurate diagnosis & treatment.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://cdn-icons-png.flaticon.com/512/2966/2966323.png">
+            <h3>24/7 Emergency</h3>
+            <p>Round-the-clock emergency care with fully equipped facilities.</p>
+        </div>
+    </div>
+
+    <!-- DEPARTMENTS SECTION -->
+    <h2 class="section-title">Our Medical Departments</h2>
+
+    <div class="features">
+        <div class="card">
+            <h3>Cardiology</h3>
+            <p>Heart care with advanced procedures & experienced cardiologists.</p>
+        </div>
+
+        <div class="card">
+            <h3>Neurology</h3>
+            <p>Brain & nervous system specialists ensuring excellent care.</p>
+        </div>
+
+        <div class="card">
+            <h3>Orthopedics</h3>
+            <p>Bone & joint treatment with world-class orthopedic surgeons.</p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        © 2025 CityCare Hospital – All Rights Reserved  
+    </div>
+
+</body>
+</html>

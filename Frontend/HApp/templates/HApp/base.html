@@ -1,0 +1,129 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Hospital</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{% static 'HApp/css/style.css' %}">
+
+    <style>
+        /* ---------------- NAVBAR ---------------- */
+        .navbar {
+            width: 100%;
+            background: #003b73;
+            color: white;
+            padding: 12px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 9999;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 35px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        .signup-btn {
+            padding: 6px 14px;
+            background: #ffd700;
+            color: black !important;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        /* ---------------- PAGE LAYOUT ---------------- */
+        body {
+            margin: 0;
+            padding: 0;
+            margin-top: 100px;  /* space for navbar */
+            font-family: Georgia, serif;
+            background-color: #f8f9fa;
+        }
+    </style>
+
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- ---------------- NAVIGATION BAR ---------------- -->
+    <nav class="navbar">
+        <div class="logo">CityCare Hospital</div>
+
+        <ul class="nav-links">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'departments' %}">Departments</a></li>
+            <li><a href="{% url 'doctors' %}">Doctors</a></li>
+            <li><a href="{% url 'appointment' %}">Appointment</a></li>
+            <li><a href="{% url 'login' %}">Login</a></li>
+            <li><a class="signup-btn" href="{% url 'register' %}">Signup</a></li>
+        </ul>
+    </nav>
+
+    <!-- ---------------- MAIN CONTENT ---------------- -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block extra_scripts %}{% endblock %}
+
+    <!-- ========================================================= -->
+    <!--        CHATBASE AI ASSISTANT (WORKING FLOATING BOT)       -->
+    <!-- ========================================================= -->
+    <script>
+    (function(){
+        if(!window.chatbase || window.chatbase("getState") !== "initialized"){
+            window.chatbase = (...arguments) => {
+                if(!window.chatbase.q){ window.chatbase.q = [] }
+                window.chatbase.q.push(arguments)
+            };
+            window.chatbase = new Proxy(window.chatbase, {
+                get(target, prop){
+                    if(prop === "q"){ return target.q }
+                    return (...args) => target(prop, ...args)
+                }
+            });
+        }
+        const onLoad = function(){
+            const script = document.createElement("script");
+            script.src = "https://www.chatbase.co/embed.min.js";
+            script.id = "yAzbcGmi0nKtfDiIjDWg_";  /* YOUR CHATBOT ID */
+            script.domain = "www.chatbase.co";
+            document.body.appendChild(script);
+        };
+        if(document.readyState === "complete"){ onLoad() }
+        else { window.addEventListener("load", onLoad) }
+    })();
+    </script>
+
+</body>
+</html>

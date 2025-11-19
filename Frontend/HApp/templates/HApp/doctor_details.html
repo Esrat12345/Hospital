@@ -1,0 +1,23 @@
+{% extends "HApp/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div style="width:80%; margin:40px auto;">
+
+    <h1 style="font-size:36px; color:#003366; margin-bottom:20px;">
+        {{ doctor.name }}
+    </h1>
+
+    <h3 style="font-size:22px; color:#006699; margin-bottom:20px;">
+        {{ doctor.specialty }}
+    </h3>
+
+    <p style="font-size:18px; line-height:1.6;">
+        Detailed information about {{ doctor.name }} will appear here.
+        (You can customize this section later.)
+    </p>
+
+</div>
+
+{% endblock %}
